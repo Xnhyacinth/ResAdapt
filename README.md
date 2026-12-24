@@ -34,6 +34,18 @@ By coupling a lightweight **Allocator** with an unchanged MLLM backbone, ResAdap
 - **Long-context Video Reasoning:** Supports up to **16× more frames** at the same visual budget, delivering over 15% performance gain on reasoning-heavy benchmarks.
 - **Active Perception:** The learned policy exhibits open-loop active perception, concentrating visual budget on information-dense content without explicit saliency supervision.
 
+## Vendored dependencies
+
+The `verl` and `lmms-eval` trees are not tracked in this repository. Install or clone them from upstream at the matching versions before applying the patches in `resadapt/verl_patches/`:
+
+- `verl` upstream: <https://github.com/volcengine/verl> (vendored baseline version `0.8.0.dev`)
+- `lmms-eval` upstream: <https://github.com/EvolvingLMMs-Lab/lmms-eval> (vendored baseline version `0.5.0`)
+
+```bash
+git clone https://github.com/volcengine/verl.git
+git clone https://github.com/EvolvingLMMs-Lab/lmms-eval.git
+```
+
 ## Installation
 
 To set up the environment, run the following commands:
