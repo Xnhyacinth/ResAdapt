@@ -30,8 +30,8 @@ By coupling a lightweight **Allocator** with an unchanged MLLM backbone, ResAdap
 
 - **Input-side Adaptation:** Reallocates visual budget before encoding, preserving the backbone's native token interface and compatibility with optimized inference engines (e.g., FlashAttention, vLLM).
 - **Cost-Aware Policy Optimization (CAPO):** Formulates visual allocation as a contextual bandit, training the Allocator to optimize the efficiency-accuracy Pareto frontier.
-- **Extreme Efficiency:** Matches or surpasses uncompressed baselines while compressing over **90%** of visual tokens.
-- **Long-context Video Reasoning:** Supports up to **16× more frames** at the same visual budget, delivering over 15% performance gain on reasoning-heavy benchmarks.
+- **Extreme Efficiency:** On Qwen2.5-VL at 128 frames, ResAdapt reaches a six-benchmark mean of **56.28** versus **55.85** for dense full-resolution input at **22.9%** token retention, while exceeding dense performance on VideoMME and VideoMMMU.
+- **Long-context Video Reasoning:** Reinvesting spatial savings supports **128 frames** under a nominal 8-frame-equivalent visual budget, improving VideoMME accuracy by **17.9%** relative to dense 8-frame input.
 - **Active Perception:** The learned policy exhibits open-loop active perception, concentrating visual budget on information-dense content without explicit saliency supervision.
 
 ## Vendored dependencies
@@ -72,6 +72,8 @@ pip install torchcodec --index-url=https://download.pytorch.org/whl/cu128
 ```
 
 > **Note**: For training with Qwen3-VL models, it is recommended to use PyTorch 2.10 and `vllm==0.18.0` for optimal compatibility.
+
+> **Latency protocol:** The latency and speedup results in the paper were measured on NVIDIA H100 GPUs with batch size 1, vLLM 0.8.1, and 200 runs after 5 warm-ups. The environment versions recommended above (e.g., `vllm==0.18.0` for Qwen3-VL training) and the evaluation scripts in this repository are not pinned to that historical timing environment, so absolute timings may differ; compare latency under the same serving configuration.
 
 ## Quick Start
 
