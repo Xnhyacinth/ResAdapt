@@ -27,7 +27,24 @@ export MODEL_VERSION="YOUR_MODEL_VERSION"
 
 unset ALLOCATOR_PATH ENABLE_BASELINE_SCALE BASELINE_SCALE_FACTOR USE_DEBUG MICRO_BATCH WORKERS max_inflight_per_gpu
 unset CONVERT2IMAGES REMOVEPAD RESADAPT_MROPE_PATCH VLLM_MROPE_PATCH VIDEO2LIST VIDEO2IMAGE ADD_SYS
-cp -r YOUR_WORKSPACE_PATH/longvu/lmms-eval/lmms_eval YOUR_WORKSPACE_PATH/ResAdapt/lmms-eval
+
+# Use the pinned lmms-eval checkout (see README) instead of copying a local tree.
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
+LMMS_EVAL_DIR="${LMMS_EVAL_DIR:-${REPO_ROOT}/lmms-eval}"
+LMMS_EVAL_PIN="1516dba25ca9093c8f59e90a58ac29a45861a154"
+if [ ! -d "${LMMS_EVAL_DIR}/lmms_eval" ]; then
+    echo "Error: pinned lmms-eval checkout not found at ${LMMS_EVAL_DIR}." >&2
+    echo "Clone https://github.com/EvolvingLMMs-Lab/lmms-eval.git and check out ${LMMS_EVAL_PIN}, or set LMMS_EVAL_DIR." >&2
+    exit 1
+fi
+LMMS_EVAL_HEAD="$(git -C "${LMMS_EVAL_DIR}" rev-parse HEAD 2>/dev/null || true)"
+if [ "${LMMS_EVAL_HEAD}" != "${LMMS_EVAL_PIN}" ]; then
+    echo "Error: ${LMMS_EVAL_DIR} is at lmms-eval commit '${LMMS_EVAL_HEAD:-unknown}', expected pinned commit ${LMMS_EVAL_PIN}." >&2
+    echo "Run: git -C \"${LMMS_EVAL_DIR}\" checkout ${LMMS_EVAL_PIN}" >&2
+    exit 1
+fi
+export PYTHONPATH="${LMMS_EVAL_DIR}${PYTHONPATH:+:${PYTHONPATH}}"
 
 model=${1:-"liuhaotian/llava-v1.5-7b"}
 conv_template=${2:-"0"}

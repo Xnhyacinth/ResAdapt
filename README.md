@@ -36,14 +36,23 @@ By coupling a lightweight **Allocator** with an unchanged MLLM backbone, ResAdap
 
 ## Vendored dependencies
 
-The `verl` and `lmms-eval` trees are not tracked in this repository. Install or clone them from upstream at the matching versions before applying the patches in `resadapt/verl_patches/`:
+The `verl` and `lmms-eval` trees are not tracked in this repository.
 
-- `verl` upstream: <https://github.com/volcengine/verl> (vendored baseline version `0.8.0.dev`)
-- `lmms-eval` upstream: <https://github.com/EvolvingLMMs-Lab/lmms-eval> (vendored baseline version `0.5.0`)
+- `verl`: clone <https://github.com/volcengine/verl> at the `0.8.0.dev` baseline and apply the patches in `resadapt/verl_patches/`.
+- `lmms-eval`: clone <https://github.com/EvolvingLMMs-Lab/lmms-eval> and check out commit `1516dba25ca9093c8f59e90a58ac29a45861a154` (2026-02-11). This upstream commit matches the evaluation task definitions used by this repository, including the Qwen3-VL Video-MME prompt template and scorer. No lmms-eval patch is required; `resadapt/scripts/eval.sh` reads the checkout from `LMMS_EVAL_DIR` (default: `<repo>/lmms-eval`) and verifies this commit.
 
 ```bash
 git clone https://github.com/volcengine/verl.git
 git clone https://github.com/EvolvingLMMs-Lab/lmms-eval.git
+git -C lmms-eval checkout 1516dba25ca9093c8f59e90a58ac29a45861a154
+```
+
+Note: repository-specific lmms-eval model and task extensions from the earlier vendored copy are not part of this upstream commit.
+
+To verify Video-MME prompt/scorer parity against the pre-cleanup vendored copy on CPU (no dataset downloads or GPU required):
+
+```bash
+python3 resadapt/scripts/check_videomme_consistency.py --lmms-eval-dir lmms-eval
 ```
 
 ## Installation
