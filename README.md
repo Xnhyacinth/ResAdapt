@@ -167,7 +167,7 @@ If you find ResAdapt useful, please cite:
 ```bibtex
 @article{liao2026resadapt,
   title={ResAdapt: Adaptive Resolution for Efficient Multimodal Reasoning},
-  author={Liao, Huanxuan and Jiang, Zhongtao and Hao, Yupu and Tan, Yuqiao and He, Shizhu and Zhao, Jun and Xu, Kun and Liu, Kang},
+  author={Liao, Huanxuan and Jiang, Zhongtao and Hao, Yupu and Tan, Yuqiao and He, Shizhu and Wang, Ben and Zhao, Jun and Xu, Kun and Liu, Kang},
   journal={arXiv preprint arXiv:2603.28610},
   year={2026}
 }
